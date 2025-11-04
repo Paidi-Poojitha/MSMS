@@ -1,0 +1,235 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Edit Supplier (Admin) | MediStore</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- AOS Animation -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  * {
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: url('https://applebypharmacy.com/wp-content/uploads/2023/08/3-Appleby-Pharmacy-7-Services-Offered-By-Local-Independent-Pharmacies-1024x683.jpg.webp') center/cover no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #0d2558;
+  }
+
+  /* Overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 37, 88, 0.6);
+    z-index: -1;
+  }
+
+  /* Navbar */
+  .navbar {
+    background: linear-gradient(90deg, #0d2558, #133e91);
+    padding: 15px 0;
+  }
+
+  .navbar-brand {
+    font-weight: 700;
+    color: #fff !important;
+    font-size: 1.6rem;
+  }
+
+  .nav-link {
+    color: #fff !important;
+    font-weight: 500;
+    transition: 0.3s;
+  }
+
+  .nav-link:hover {
+    color: #ffd700 !important;
+    transform: scale(1.05);
+  }
+
+  /* Edit Section */
+  .edit-section {
+    flex: 1;
+    padding: 90px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .edit-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    padding: 40px;
+    width: 100%;
+    max-width: 550px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 1.2s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    0% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  h2 {
+    color: #0d2558;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-align: center;
+  }
+
+  label {
+    font-weight: 600;
+    margin-top: 12px;
+    color: #0d2558;
+  }
+
+  input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-top: 6px;
+    font-size: 15px;
+    width: 100%;
+    transition: all 0.3s ease;
+  }
+
+  input:focus {
+    border-color: #133e91;
+    box-shadow: 0 0 6px rgba(19, 62, 145, 0.4);
+    outline: none;
+  }
+
+  input[readonly] {
+    background-color: #f1f5ff;
+    color: #666;
+  }
+
+  .btn-primary {
+    background-color: #0d2558;
+    border: none;
+    border-radius: 25px;
+    padding: 12px;
+    width: 100%;
+    font-weight: 600;
+    margin-top: 25px;
+    transition: 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background-color: #ffd700;
+    color: #0d2558;
+    transform: translateY(-2px);
+  }
+
+  .back-btn {
+    display: inline-block;
+    margin-top: 15px;
+    background-color: #17a2b8;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    transition: 0.3s;
+    font-weight: 600;
+  }
+
+  .back-btn:hover {
+    background-color: #138496;
+    transform: translateY(-3px);
+  }
+
+  /* Footer */
+  footer {
+    background: linear-gradient(90deg, #133e91, #0d2558);
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 15px;
+  }
+</style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="adminhome.jsp"><i class="fa-solid fa-prescription-bottle-medical me-2"></i>MediStore</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="adminhome.jsp">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="viewsuppliers">View Suppliers</a></li>
+          <li class="nav-item"><a class="nav-link" href="viewmedicinesap">View Medicines</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#">Edit Supplier</a></li>
+          <li class="nav-item"><a class="nav-link" href="logout">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Edit Section -->
+  <section class="edit-section" style="margin-top: 25px">
+    <div class="edit-card" data-aos="fade-up">
+      <h2><i class="fa-solid fa-user-pen me-2"></i>Edit Supplier (Admin)</h2>
+
+      <form action="updatesupplierap">
+        <label for="id">Supplier ID</label>
+        <input type="text" id="id" name="id" value="${supplier.id}" readonly>
+
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" value="${supplier.name}" required>
+
+        <label for="cname">Company</label>
+        <input type="text" id="cname" name="cname" value="${supplier.cname}" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="${supplier.email}" required>
+
+        <label for="mobile">Mobile</label>
+        <input type="text" id="mobile" name="mobile" value="${supplier.mobile}" required>
+
+        <label for="address">Address</label>
+        <input type="text" id="address" name="address" value="${supplier.address}" required>
+
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-1"></i> Update Profile</button>
+      </form>
+
+      <center><a href="viewsupplierap?id=${supplier.id}" class="back-btn mt-3"><i class="fa-solid fa-arrow-left me-1"></i> Back</a></center>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 MediStore | Designed with ❤️ for Smarter Healthcare
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+  </script>
+</body>
+</html>
